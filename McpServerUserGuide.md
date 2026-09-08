@@ -212,7 +212,7 @@ Create or edit `.copilot/mcp.json` in your repository root:
 
 Replace `<your-mcp-server>` with your Cloud Run service hostname and `<your-blast-cms-api-key>` with your Blast CMS API key.
 
-For local development with `docker-compose`, use:
+For local development with Aspire (`aspire run`), use:
 
 ```json
 {

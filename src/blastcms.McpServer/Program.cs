@@ -2,7 +2,10 @@
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddServiceDefaults();
+
 // 1. Read configuration – all values are supplied via environment variables on Cloud Run
+// (or by the Aspire AppHost, which sets BLAST_CMS_BASE_URL to the blastcms-web endpoint locally)
 var baseUrl = builder.Configuration["BLAST_CMS_BASE_URL"] ?? "http://localhost:5000/";
 
 // 2. Register IHttpContextAccessor for Bearer token passthrough
@@ -33,6 +36,8 @@ var port = builder.Configuration["PORT"] ?? "8080";
 builder.WebHost.UseUrls($"http://+:{port}");
 
 var app = builder.Build();
+
+app.MapDefaultEndpoints();
 
 // 8. Rewrite tenant-prefixed MCP paths before endpoint routing runs.
 // Without an explicit UseRouting call here, minimal hosting inserts routing

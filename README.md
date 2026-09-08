@@ -4,6 +4,25 @@ A fun Headless CMS that uses MartenDb and Blazor Server.
 
 This project includes an **MCP (Model Context Protocol) server** that enables AI agents (Claude, GitHub Copilot, Gemini) to query CMS content through natural language. See [McpServerUserGuide.md](McpServerUserGuide.md) for setup and integration instructions.
 
+## Local Development
+
+Local dev is orchestrated with [.NET Aspire](https://aspire.dev) via the AppHost project at `src/blastcms.AppHost`. It provisions Postgres and FusionAuth containers, and runs `blastcms.web` and `blastcms.McpServer` — no manual Docker Compose steps required.
+
+Prerequisites:
+- .NET 10 SDK
+- Docker Desktop (or another Docker engine) running locally, for the Postgres/FusionAuth containers
+- [Aspire CLI](https://aspire.dev) installed (`aspire --version` to check)
+
+To run everything:
+
+```
+aspire run
+```
+
+This opens the Aspire dashboard where you can see each resource's status, logs, and endpoints (`blastcms-web`, `blastcms-mcp`, `postgres`, `fusionauth`). FusionAuth is preconfigured via `kickstart/kickstart.json` (same seed data as before) and is reachable at a fixed `http://localhost:9011` since the app's OIDC configuration expects that address.
+
+> The former `docker-compose.yml`-based workflow has been replaced by Aspire. `src/Dockerfile` and `src/Dockerfile.mcpserver` are unrelated production build artifacts used by CI/CD and are unaffected.
+
 ## VS Code Copilot MCP setup
 
 The Blast CMS MCP server uses **HTTP transport**, requires a tenant-aware endpoint in the form `/{tenant-id}/mcp`, and expects clients to send `Authorization: Bearer <your-blast-cms-api-key>`. The MCP server forwards that bearer token to Blast CMS as the `ApiKey` header, so there is **no separate MCP password or token** to configure in VS Code.
@@ -14,8 +33,8 @@ The Blast CMS MCP server uses **HTTP transport**, requires a tenant-aware endpoi
 - Copilot Chat running in **Agent** mode
 - A reachable MCP server URL:
   - **Remote:** `https://<your-mcp-host>/{tenant-id}/mcp`
-  - **Local Docker Compose:** `http://localhost:8090/{tenant-id}/mcp`
-- For local Docker Compose, the main Blast CMS app must already be reachable at `BLAST_CMS_BASE_URL` (the compose file defaults this to `http://host.docker.internal:5000/`)
+  - **Local (Aspire):** `http://localhost:8090/{tenant-id}/mcp` *(port may vary — check the Aspire dashboard for the `blastcms-mcp` resource's actual endpoint)*
+- For local development via Aspire, the main Blast CMS app is started automatically alongside the MCP server and wired together by the AppHost — no manual `BLAST_CMS_BASE_URL` configuration needed
 
 ### Recommended workspace config
 
@@ -35,7 +54,7 @@ Create `.vscode/mcp.json` in the repo root:
 }
 ```
 
-- Replace the URL with `http://localhost:8090/{tenant-id}/mcp` when using the local `blastcms-mcp` container from `docker-compose.yml`
+- Replace the URL with `http://localhost:8090/{tenant-id}/mcp` (or whatever port the Aspire dashboard shows for `blastcms-mcp`) when using the local instance started via `aspire run`
 - Replace `{tenant-id}` with your tenant slug
 - Use your existing **Blast CMS API key** as the bearer token
 

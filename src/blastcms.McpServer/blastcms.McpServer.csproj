@@ -11,4 +11,8 @@
     <PackageReference Include="ModelContextProtocol.AspNetCore" Version="1.1.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\blastcms.ServiceDefaults\blastcms.ServiceDefaults.csproj" />
+  </ItemGroup>
+
 </Project>

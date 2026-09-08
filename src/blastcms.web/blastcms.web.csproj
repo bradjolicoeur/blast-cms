@@ -39,6 +39,7 @@
     <ProjectReference Include="..\blastcms.ArticleScanService\blastcms.ArticleScanService.csproj" />
     <ProjectReference Include="..\blastcms.FusionAuthService\blastcms.FusionAuthService.csproj" />
     <ProjectReference Include="..\blastcms.ImageResizeService\blastcms.ImageResizeService.csproj" />
+    <ProjectReference Include="..\blastcms.ServiceDefaults\blastcms.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>

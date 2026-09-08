@@ -41,6 +41,8 @@ ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddServiceDefaults();
+
 // Set bucket for UrlHelper
 UrlHelper.Bucket = builder.Configuration["GoogleCloudStorageBucket"];
 
