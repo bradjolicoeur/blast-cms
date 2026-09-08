@@ -33,7 +33,7 @@ namespace blastcms.web.Handlers
             public async Task<Model> Handle(Command request, CancellationToken cancellationToken)
             {
 
-                using var session = _documentStore.OpenSession();
+                using var session = _documentStore.LightweightSession();
 
                 session.Delete<BlastTenant>(request.Id);
                 await session.SaveChangesAsync(cancellationToken);

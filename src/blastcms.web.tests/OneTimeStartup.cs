@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using blastcms.web.Data;
 using blastcms.web.Factories;
 using blastcms.web.Tenant;
@@ -20,7 +21,7 @@ namespace blastcms.web.tests
         public static ISessionFactory SessionFactory;
 
         [OneTimeSetUp]
-        public  void Setup()
+        public  async Task Setup()
         {
             var testHost = Environment.GetEnvironmentVariable("DB_HOST")?? "localhost";
 
@@ -29,7 +30,7 @@ namespace blastcms.web.tests
             Store = DocumentStore.For( _ =>
             {
                 // Turn this off in production
-                _.AutoCreateSchemaObjects = AutoCreate.All;
+                _.AutoCreateSchemaObjects = JasperFx.AutoCreate.All;
                 _.Schema.For<PodcastEpisode>().ForeignKey<Podcast>(x => x.PodcastId);
                 _.Schema.For<EventItem>().ForeignKey<EventVenue>(x => x.VenueId);
                 // This is still mandatory
@@ -45,7 +46,7 @@ namespace blastcms.web.tests
 
             SessionFactory = new CustomSessionFactory(Store, multitenantContextAccessor.Object);
 
-            Store.InitializeDatabase();
+            await Store.InitializeDatabase();
 
         }
 

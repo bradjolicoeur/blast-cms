@@ -1,9 +1,9 @@
 ﻿using Marten;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using FizzWare.NBuilder;
 using blastcms.web.Data;
-using Marten.Internal.Storage;
 
 namespace blastcms.web.tests
 {
@@ -18,89 +18,89 @@ namespace blastcms.web.tests
         public static IEnumerable<BlastTenant> GeneratedBlastTenants;
         public static IEnumerable<EmailTemplate> GeneratedEmailTemplates;
 
-        public static void InitializeDatabase(this DocumentStore documentStore)
+        public static async Task InitializeDatabase(this DocumentStore documentStore)
         {
-            LoadBlogArticles(documentStore);
-            LoadContentTags(documentStore);
-            LoadLandingPages(documentStore);
-            LoadFeedArticless(documentStore);
-            LoadUrlRedirects(documentStore);
-            LoadSitemapItems(documentStore);
-            LoadBlastTenantItems(documentStore);
-            LoadEmailTemplates(documentStore);
+            await LoadBlogArticles(documentStore);
+            await LoadContentTags(documentStore);
+            await LoadLandingPages(documentStore);
+            await LoadFeedArticless(documentStore);
+            await LoadUrlRedirects(documentStore);
+            await LoadSitemapItems(documentStore);
+            await LoadBlastTenantItems(documentStore);
+            await LoadEmailTemplates(documentStore);
         }
 
-        private static void LoadBlogArticles(DocumentStore documentStore)
+        private static async Task LoadBlogArticles(DocumentStore documentStore)
         {
             GeneratedBlogArticles = Builder<BlogArticle>.CreateListOfSize(100)
                 .Build();
 
             GeneratedBlogArticles.OrderBy(o => o.Title).Last().Tags = new List<string> { "POP", "XX" };
 
-            documentStore.BulkInsert("test-tenant-1", GeneratedBlogArticles.ToArray(), BulkInsertMode.InsertsOnly, 100);
+            await documentStore.BulkInsertAsync("test-tenant-1", GeneratedBlogArticles.ToArray(), BulkInsertMode.InsertsOnly, 100);
 
         }
 
-        private static void LoadContentTags(DocumentStore documentStore)
+        private static async Task LoadContentTags(DocumentStore documentStore)
         {
 
             GeneratedContentTags = Builder<ContentTag>.CreateListOfSize(100)
                 .Build();
 
-            documentStore.BulkInsert("test-tenant-1", GeneratedContentTags.ToArray(), BulkInsertMode.InsertsOnly, 100);
+            await documentStore.BulkInsertAsync("test-tenant-1", GeneratedContentTags.ToArray(), BulkInsertMode.InsertsOnly, 100);
         }
 
-        private static void LoadLandingPages(DocumentStore documentStore)
+        private static async Task LoadLandingPages(DocumentStore documentStore)
         {
 
             GeneratedLandingPages = Builder<LandingPage>.CreateListOfSize(100)
                 .Build();
 
-            documentStore.BulkInsert("test-tenant-1", GeneratedLandingPages.ToArray(), BulkInsertMode.InsertsOnly, 100);
+            await documentStore.BulkInsertAsync("test-tenant-1", GeneratedLandingPages.ToArray(), BulkInsertMode.InsertsOnly, 100);
         }
 
-        private static void LoadFeedArticless(DocumentStore documentStore)
+        private static async Task LoadFeedArticless(DocumentStore documentStore)
         {
 
             GeneratedFeedArticles = Builder<FeedArticle>.CreateListOfSize(100)
                 .Build();
 
-            documentStore.BulkInsert("test-tenant-1", GeneratedFeedArticles.ToArray(), BulkInsertMode.InsertsOnly, 100);
+            await documentStore.BulkInsertAsync("test-tenant-1", GeneratedFeedArticles.ToArray(), BulkInsertMode.InsertsOnly, 100);
         }
 
-        private static void LoadUrlRedirects(DocumentStore documentStore)
+        private static async Task LoadUrlRedirects(DocumentStore documentStore)
         {
 
             GeneratedUrlRedirects = Builder<UrlRedirect>.CreateListOfSize(100)
                 .Build();
 
-            documentStore.BulkInsert("test-tenant-1", GeneratedUrlRedirects.ToArray(), BulkInsertMode.InsertsOnly, 100);
+            await documentStore.BulkInsertAsync("test-tenant-1", GeneratedUrlRedirects.ToArray(), BulkInsertMode.InsertsOnly, 100);
         }
-        private static void LoadSitemapItems(DocumentStore documentStore)
+        private static async Task LoadSitemapItems(DocumentStore documentStore)
         {
 
             GeneratedSitemapItems = Builder<SitemapItem>.CreateListOfSize(100)
                 .Build();
 
-            documentStore.BulkInsert("test-tenant-1", GeneratedSitemapItems.ToArray(), BulkInsertMode.InsertsOnly, 100);
+            await documentStore.BulkInsertAsync("test-tenant-1", GeneratedSitemapItems.ToArray(), BulkInsertMode.InsertsOnly, 100);
         }
 
-        private static void LoadBlastTenantItems(DocumentStore documentStore)
+        private static async Task LoadBlastTenantItems(DocumentStore documentStore)
         {
             GeneratedBlastTenants = Builder<BlastTenant>.CreateListOfSize(100)
                     .TheFirst(1).With(x => x.Identifier, "test-tenant-1")
                 .Build();
 
-            documentStore.BulkInsert(GeneratedBlastTenants.ToArray(), BulkInsertMode.InsertsOnly, 100);
+            await documentStore.BulkInsertAsync(GeneratedBlastTenants.ToArray(), BulkInsertMode.InsertsOnly, 100);
         }
 
-        private static void LoadEmailTemplates(DocumentStore documentStore)
+        private static async Task LoadEmailTemplates(DocumentStore documentStore)
         {
             GeneratedEmailTemplates = Builder<EmailTemplate>.CreateListOfSize(100)
                 .TheFirst(1).With(x => x.Name, "email")
             .Build();
 
-            documentStore.BulkInsert(GeneratedEmailTemplates.ToArray(), BulkInsertMode.InsertsOnly, 100);
+            await documentStore.BulkInsertAsync(GeneratedEmailTemplates.ToArray(), BulkInsertMode.InsertsOnly, 100);
         }
     }
 }

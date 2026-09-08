@@ -111,7 +111,7 @@ builder.Services.AddMarten(opts =>
 {
     opts.Connection(builder.Configuration["BLASTCMS_DB"]);
 
-    opts.AutoCreateSchemaObjects = AutoCreate.All;
+    opts.AutoCreateSchemaObjects = JasperFx.AutoCreate.All;
 
     opts.Schema.For<PodcastEpisode>().ForeignKey<Podcast>(x => x.PodcastId);
     opts.Schema.For<EventItem>().ForeignKey<EventVenue>(x => x.VenueId);

@@ -74,7 +74,7 @@ namespace blastcms.web.Handlers
             {
                 var tenant = Mapper.ToTenant(request);
 
-                using var session = _documentStore.OpenSession();
+                using var session = _documentStore.LightweightSession();
                 {
                     session.Store(tenant);
 
