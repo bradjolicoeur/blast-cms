@@ -22,7 +22,7 @@
     <RowTemplate>
         <MudTd DataLabel="Title">@context.Title</MudTd>
             <MudTd DataLabel="Slug">@context.Slug</MudTd>
-            <MudTd DataLabel="Group">@string.Join(",", context.Groups)</MudTd>
+            <MudTd DataLabel="Group">@(context.Groups is null ? string.Empty : string.Join(",", context.Groups))</MudTd>
             <MudTd DataLabel="Id">@context.Id</MudTd>
             <MudTd DataLabel="Link"><MudButton Class="mt-3" Variant="Variant.Outlined" EndIcon="@Icons.Material.Filled.Edit" Color="Color.Primary" Href="@($"contentblock/edit/{context.Id}")">Edit</MudButton></MudTd>
         </RowTemplate>
